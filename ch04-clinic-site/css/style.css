@@ -152,13 +152,13 @@ a:focus-visible, .btn:focus-visible, .menu-toggle:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  min-height: 72px;
+  min-height: 80px;
 }
 .logo {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--color-primary);
   text-decoration: none;
@@ -167,24 +167,25 @@ a:focus-visible, .btn:focus-visible, .menu-toggle:focus-visible {
 .logo-mark { flex-shrink: 0; }
 .mark-cross { fill: var(--color-primary); }
 .mark-leaf { fill: var(--color-mint); }
-.header-menu { display: flex; align-items: center; justify-content: flex-end; gap: 20px; flex: 1; }
-.global-nav ul { display: flex; gap: 20px; }
+.header-menu { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex: 1; min-width: 0; margin-left: var(--space-4); }
+.global-nav ul { display: flex; gap: 24px; }
 .global-nav a { color: var(--color-ink); text-decoration: none; font-weight: 500; font-size: 14px; white-space: nowrap; transition: color var(--dur) var(--ease); }
 .global-nav a:hover { color: var(--color-primary); }
-.header-actions { display: flex; align-items: center; gap: var(--space-1); flex-shrink: 0; }
+.header-actions { display: flex; align-items: center; gap: var(--space-1); flex-shrink: 0; margin-left: var(--space-3); }
 .header-actions .btn { white-space: nowrap; flex-shrink: 0; }
-.header-contact { text-align: right; line-height: 1.3; }
+.header-contact { text-align: left; line-height: 1.35; padding-left: 24px; border-left: 1px solid var(--color-line); flex-shrink: 0; }
 .header-tel {
   display: block;
   font-weight: 700;
-  font-size: 18px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
   color: var(--color-ink);
   text-decoration: none;
   white-space: nowrap;
 }
-.header-hours { font-size: 12px; color: var(--color-ink); opacity: 0.75; white-space: nowrap; }
+.header-hours { margin: 0; font-size: 11.5px; color: var(--color-muted); white-space: nowrap; }
 
-/* ドロワー開閉ボタン（1024px以下で表示） */
+/* ドロワー開閉ボタン（1100px以下で表示） */
 .menu-toggle {
   display: none;
   align-items: center;
@@ -450,8 +451,8 @@ a:focus-visible, .btn:focus-visible, .menu-toggle:focus-visible {
 .faq-mark { font-weight: 700; color: var(--color-mint); }
 .faq-icon { flex-shrink: 0; stroke: var(--color-primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s ease; }
 .faq-q[aria-expanded="true"] .faq-icon { transform: rotate(180deg); }
-.faq-a-inner { padding: 0 var(--space-3) 0 calc(var(--space-3) + 1.2em + var(--space-2)); font-size: 15px; }
-.faq-a-inner p { max-width: 38em; padding-bottom: var(--space-3); }
+.faq-a-inner { padding: 0 48px 0 calc(var(--space-3) + 1.2em + var(--space-2)); font-size: 15px; }
+.faq-a-inner p { padding-bottom: var(--space-3); }
 /* JS有効時のみ折りたたむ（JS無効なら回答は常時表示） */
 .js .faq-a {
   display: grid;
@@ -514,13 +515,22 @@ a:focus-visible, .btn:focus-visible, .menu-toggle:focus-visible {
 /* ---------- スマホ固定CTA ---------- */
 .mobile-fixed-cta { display: none; }
 
-/* ---------- tablet / ドロワーメニュー ---------- */
-@media (max-width: 1024px) {
+/* ---------- 中間幅（1101〜1240px）：ヘッダーの間隔を少し詰める ---------- */
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .header-menu { margin-left: var(--space-3); gap: var(--space-2); }
+  .global-nav ul { gap: 16px; }
+  .header-contact { padding-left: var(--space-2); }
+  .header-actions { margin-left: var(--space-2); }
+}
+
+/* ---------- ドロワーメニュー（1100px以下） ---------- */
+@media (max-width: 1100px) {
   .header-inner { flex-wrap: wrap; gap: var(--space-2); }
   .header-menu { order: 3; flex: 1 1 100%; flex-direction: column; align-items: stretch; gap: var(--space-2); padding-bottom: var(--space-2); }
   .global-nav ul { flex-direction: column; gap: 0; }
   .global-nav a { display: block; padding: 14px 4px; font-size: 16px; border-bottom: 1px solid var(--color-line); }
-  .header-contact { text-align: left; }
+  .header-menu { margin-left: 0; justify-content: flex-start; }
+  .header-contact { padding-left: 0; border-left: 0; }
   .header-tel { font-size: 24px; color: var(--color-primary); }
   .header-actions { margin-left: auto; }
 
@@ -537,7 +547,7 @@ a:focus-visible, .btn:focus-visible, .menu-toggle:focus-visible {
     background: var(--color-white);
     border-bottom: 1px solid var(--color-line);
     box-shadow: 0 12px 24px rgba(22, 43, 58, 0.1);
-    max-height: calc(100vh - 72px);
+    max-height: calc(100vh - 80px);
     overflow-y: auto;
     opacity: 0;
     visibility: hidden;
@@ -550,7 +560,10 @@ a:focus-visible, .btn:focus-visible, .menu-toggle:focus-visible {
     transform: none;
     transition-delay: 0s;
   }
+}
 
+/* ---------- tablet ---------- */
+@media (max-width: 1024px) {
   .message .two-col { gap: var(--space-5); }
   .card-list { gap: var(--space-2); }
   .card { padding: var(--space-2); }

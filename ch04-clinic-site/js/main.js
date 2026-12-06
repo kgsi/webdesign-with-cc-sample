@@ -17,7 +17,7 @@
   });
 })();
 
-// ドロワーメニュー（1024px以下）
+// ドロワーメニュー（1100px以下）
 // JS が動く場合だけ .is-enhanced を付けて開閉式にする（JS無効時はメニューが常時表示）
 (function () {
   var header = document.querySelector('.site-header');
@@ -26,7 +26,7 @@
   if (!header || !toggle || !menu) return;
 
   header.classList.add('is-enhanced');
-  var desktop = window.matchMedia('(min-width: 1025px)');
+  var desktop = window.matchMedia('(min-width: 1101px)');
 
   function setOpen(open, returnFocus) {
     toggle.setAttribute('aria-expanded', String(open));
