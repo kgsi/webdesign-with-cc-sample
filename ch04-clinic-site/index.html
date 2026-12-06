@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>さくら台内科クリニック｜内科・小児科</title>
   <meta name="description" content="さくら台内科クリニックは、内科・小児科の地域かかりつけ医院です。WEB予約・電話予約に対応しています。">
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,34 +13,32 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="#top">
-        <svg class="logo-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-          <rect class="mark-cross" x="10" y="3" width="8" height="22" rx="3"/>
-          <rect class="mark-cross" x="3" y="10" width="22" height="8" rx="3"/>
-          <path class="mark-leaf" d="M20 9C20 4.5 22.5 2.5 26 2.5C26 6.2 24 9 20 9Z"/>
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <circle class="logo-mark-bg" cx="20" cy="20" r="20"/>
+          <path class="logo-mark-cross" d="M17 9h6a2 2 0 0 1 2 2v6h6a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-6v6a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-6H9a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h6v-6a2 2 0 0 1 2-2z" transform="translate(1.5 1.5) scale(.85)"/>
+          <path class="logo-mark-petal" d="M31 3c4 1 6 5 5 9-4-1-6-5-5-9z"/>
         </svg>
-        <span>さくら台内科クリニック</span>
+        <span class="logo-text">さくら台内科クリニック</span>
       </a>
-      <div class="header-menu" id="site-menu">
-        <nav class="global-nav" aria-label="メインナビゲーション">
-          <ul>
-            <li><a href="#services">診療案内</a></li>
-            <li><a href="#doctor">医師紹介</a></li>
-            <li><a href="#access">アクセス</a></li>
-            <li><a href="#news">お知らせ</a></li>
-            <li><a href="#faq">よくある質問</a></li>
-          </ul>
-        </nav>
+      <nav class="global-nav" id="global-nav" aria-label="メインナビゲーション">
+        <ul>
+          <li><a href="#services">診療案内</a></li>
+          <li><a href="#doctor">医師紹介</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+        </ul>
+      </nav>
+      <div class="header-cta">
         <div class="header-contact">
           <a class="header-tel" href="tel:0312345678">03-1234-5678</a>
-          <p class="header-hours">平日 9:00-18:00 / 土 9:00-12:30</p>
+          <p class="header-hours">受付 9:00〜12:30 / 14:30〜18:00</p>
         </div>
-      </div>
-      <div class="header-actions">
         <a class="btn btn-primary" href="#reserve">WEB予約</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="メニューを開く">
-          <span class="menu-icon" aria-hidden="true"></span>
-        </button>
       </div>
+      <button class="nav-toggle" type="button" aria-controls="global-nav" aria-expanded="false" aria-label="メニューを開く">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
@@ -55,48 +49,48 @@
       <div class="container hero-inner">
         <div class="hero-text">
           <p class="label">内科・小児科 / 地域のかかりつけ医</p>
-          <h1><span class="line">いつもの暮らしに、</span><span class="line">あんしんを。</span></h1>
+          <h1><span class="nowrap">いつもの暮らしに、</span><span class="nowrap">あんしんを。</span></h1>
           <p class="lead">風邪や体調不良から、生活習慣病の管理、お子さまの診療まで。地域のみなさまの「まずここへ」と思っていただける医院を目指しています。</p>
           <div class="btn-group">
             <a class="btn btn-primary" href="#reserve">診療予約はこちら</a>
             <a class="btn btn-outline" href="#services">診療案内を見る</a>
           </div>
-          <ul class="hero-points">
-            <li><svg class="check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9"/><path d="M5 9.4l2.7 2.6L13 6.6"/></svg>当日WEB予約に対応</li>
-            <li><svg class="check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9"/><path d="M5 9.4l2.7 2.6L13 6.6"/></svg>内科・小児科を幅広く診療</li>
-            <li><svg class="check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9"/><path d="M5 9.4l2.7 2.6L13 6.6"/></svg>さくら台駅 東口徒歩5分</li>
+          <ul class="hero-points" aria-label="初めての方へ">
+            <li><svg class="point-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>初診の方もお気軽に</li>
+            <li><svg class="point-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>WEB予約は24時間</li>
+            <li><svg class="point-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>お子さまも診察</li>
           </ul>
         </div>
         <div class="hero-image">
-          <img src="images/hero.jpg" width="1376" height="768" alt="診察室で患者さんの相談に応じる医師">
+          <img src="images/hero.jpg" alt="診察室で患者さんの相談に応じる医師">
         </div>
       </div>
     </section>
 
-    <!-- 診療時間 ＋ 最新のお知らせ（早見帯） -->
+    <!-- 2.5 hours（診療時間の早見帯） -->
     <section class="hours" id="hours" aria-labelledby="hours-title">
-      <div class="container hours-inner">
+      <div class="container">
         <div class="hours-card">
-          <h2 class="hours-title" id="hours-title">診療時間</h2>
           <div class="hours-table-wrap">
+            <h2 class="hours-title" id="hours-title">診療時間</h2>
             <table class="hours-table">
               <thead>
-                <tr><td class="corner"></td><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日祝</th></tr>
+                <tr><th scope="col"><span class="sr-only">時間帯</span></th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日祝</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">午前<span class="time">9:00〜12:30</span></th><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="closed" role="img" aria-label="休診">休</span></td><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="closed" role="img" aria-label="休診">休</span></td></tr>
-                <tr><th scope="row">午後<span class="time">14:30〜18:00</span></th><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="closed" role="img" aria-label="休診">休</span></td><td><span class="open" role="img" aria-label="診療">○</span></td><td><span class="closed" role="img" aria-label="休診">休</span></td><td><span class="closed" role="img" aria-label="休診">休</span></td></tr>
+                <tr><th scope="row">午前<span class="hours-time">9:00〜12:30</span></th><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-closed" aria-hidden="true">－</span><span class="sr-only">休診</span></td><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-closed" aria-hidden="true">－</span><span class="sr-only">休診</span></td></tr>
+                <tr><th scope="row">午後<span class="hours-time">14:30〜18:00</span></th><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-closed" aria-hidden="true">－</span><span class="sr-only">休診</span></td><td><span class="hours-open" aria-hidden="true">●</span><span class="sr-only">診療</span></td><td><span class="hours-closed" aria-hidden="true">－</span><span class="sr-only">休診</span></td><td><span class="hours-closed" aria-hidden="true">－</span><span class="sr-only">休診</span></td></tr>
               </tbody>
             </table>
+            <p class="hours-note">休診日：木曜・日曜・祝日 ／ 土曜は午前のみの診療です。</p>
           </div>
-          <p class="hours-note">※受付終了は診療終了の15分前まで<br>休診日：木曜・日曜・祝日</p>
-        </div>
-        <div class="hours-card hours-news">
-          <p class="eyebrow">LATEST NEWS</p>
-          <h2 class="hours-title">最新のお知らせ</h2>
-          <p class="hours-news-meta"><time datetime="2026-12-01">2026.12.01</time><span class="tag">予防接種</span></p>
-          <a class="hours-news-title" href="#news">インフルエンザ予防接種のご予約を受付中です</a>
-          <a class="text-link" href="#news">お知らせ一覧へ →</a>
+          <div class="hours-news">
+            <p class="hours-title">最新のお知らせ</p>
+            <span class="tag">予防接種</span>
+            <time datetime="2026-12-01">2026.12.01</time>
+            <a class="hours-news-link" href="#news">インフルエンザ予防接種のご予約を受付中です</a>
+            <a class="text-link" href="#news">お知らせ一覧 →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -105,21 +99,18 @@
     <section class="section message">
       <div class="container two-col">
         <div class="col-image">
-          <img src="images/message.jpg" width="1200" height="896" alt="自然光の入る明るい待合室" loading="lazy">
+          <img src="images/message.jpg" alt="自然光の入る明るい待合室" decoding="async">
         </div>
         <div class="col-text">
           <p class="eyebrow">MESSAGE</p>
-          <h2><span class="line">患者さんに寄り添う医療を、</span><span class="line">これからも</span></h2>
+          <h2><span class="nowrap">患者さんに寄り添う医療を、</span><span class="nowrap">これからも</span></h2>
           <p>体調のことは、小さなことでも気になるものです。当院では、症状だけでなく生活の背景やご不安にも耳を傾け、わかりやすい言葉でご説明することを大切にしています。</p>
           <p>お子さまからご高齢の方まで、安心してご来院いただける、地域に根ざした医院でありたいと考えています。</p>
-          <div class="promises">
-            <h3 class="promises-title">かかりつけ医としての3つの約束</h3>
-            <ul class="promises-list">
-              <li><strong>丁寧な対話</strong><span>ご不安に耳を傾け、わかりやすくご説明します。</span></li>
-              <li><strong>専門病院との連携</strong><span>必要時は適切な医療機関へ速やかにおつなぎします。</span></li>
-              <li><strong>ご家族みんなで通える環境</strong><span>お子さまから高齢の方まで安心してご来院いただけます。</span></li>
-            </ul>
-          </div>
+          <ul class="promise-list" aria-label="かかりつけ医としての3つの約束">
+            <li><strong>わかりやすく説明します</strong>専門用語をできるだけ避け、納得いただけるまでお伝えします。</li>
+            <li><strong>お話をじっくり伺います</strong>症状だけでなく、生活や不安なこともお聞かせください。</li>
+            <li><strong>ご家族ぐるみで相談できます</strong>お子さまの体調のことも、保護者の方のご相談も歓迎です。</li>
+          </ul>
           <a class="text-link" href="#doctor">当院について →</a>
         </div>
       </div>
@@ -134,40 +125,67 @@
         </div>
         <ul class="card-list">
           <li class="card">
-            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v3a5 5 0 0 0 10 0v-2.5"/><circle cx="19" cy="10.5" r="2"/></svg></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3v5a4 4 0 0 0 8 0V3M4.5 3H7.5M12.5 3h3M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
             <h3>一般内科</h3>
             <p>風邪・発熱・腹痛など、日常の体調不良を幅広く診察します。</p>
-            <ul class="symptoms" aria-label="一般内科の主な対象"><li>発熱・せき</li><li>腹痛・めまい</li><li>のどの痛み</li></ul>
+            <ul class="symptom-tags" aria-label="一般内科の主な症状">
+              <li>風邪</li>
+              <li>咳・のどの痛み</li>
+              <li>腹痛・下痢</li>
+              <li>頭痛</li>
+            </ul>
           </li>
           <li class="card">
-            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6z"/><path d="M3.5 12.5h4l1.6-3 2.4 6 1.7-3h5.3"/></svg></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7.5 12.5h3l1.5-3 2 5 1.5-2h1.5"/></svg>
             <h3>生活習慣病</h3>
-            <p>高血圧・糖尿病などの継続的な管理と、食事・運動の相談を行います。</p>
-            <ul class="symptoms" aria-label="生活習慣病の主な対象"><li>高血圧</li><li>糖尿病</li><li>脂質異常症</li></ul>
+            <p>高血圧・糖尿病・脂質異常症などの継続的な管理を行います。</p>
+            <ul class="symptom-tags" aria-label="生活習慣病の主な症状">
+              <li>高血圧</li>
+              <li>糖尿病</li>
+              <li>脂質異常症</li>
+              <li>尿酸値</li>
+            </ul>
           </li>
           <li class="card">
-            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false"><circle cx="8" cy="6.5" r="2.5"/><path d="M3.5 20v-3.5a4.5 4.5 0 0 1 9 0V20"/><circle cx="17.5" cy="11.5" r="2"/><path d="M14.5 20v-2.5a3 3 0 0 1 6 0V20"/></svg></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12.5" r="8.5"/><path d="M9 10.5v.5M15 10.5v.5M9 15a4 4 0 0 0 6 0M12 4c-1.2.9-1.2 2 0 2.8"/></svg>
             <h3>小児科</h3>
             <p>お子さまの発熱や咳、発育のご相談まで丁寧に対応します。</p>
-            <ul class="symptoms" aria-label="小児科の主な対象"><li>発熱・せき</li><li>発疹・アレルギー</li><li>発育相談</li></ul>
+            <ul class="symptom-tags" aria-label="小児科の主な症状">
+              <li>発熱</li>
+              <li>咳・鼻水</li>
+              <li>発疹</li>
+              <li>発育相談</li>
+            </ul>
           </li>
           <li class="card">
-            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 9v6M9 12h6"/></svg></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M9.5 2.5h5M12 2.5V6M8 6h8"/><rect x="9" y="6" width="6" height="10" rx="1"/><path d="M9 9.5h2.5M9 12.5h2.5M12 16v5.5"/></g></svg>
             <h3>予防接種</h3>
             <p>インフルエンザや各種ワクチンの接種を行っています。</p>
-            <ul class="symptoms" aria-label="予防接種の主な対象"><li>インフルエンザ</li><li>小児の定期接種</li><li>同時接種</li></ul>
+            <ul class="symptom-tags" aria-label="予防接種の主な症状">
+              <li>インフルエンザ</li>
+              <li>小児定期接種</li>
+              <li>肺炎球菌</li>
+            </ul>
           </li>
           <li class="card">
-            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M9 4h6v3H9z"/><path d="M15 5.5h2a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1h2"/><path d="M8.7 14l2.4 2.4 4.2-4.8"/></svg></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 13.5l2.5 2.5 4.5-5"/></svg>
             <h3>健康診断</h3>
             <p>企業健診・自治体健診・各種検診のご相談を承ります。</p>
-            <ul class="symptoms" aria-label="健康診断の主な対象"><li>企業健診</li><li>特定健診</li><li>各種検診</li></ul>
+            <ul class="symptom-tags" aria-label="健康診断の主な症状">
+              <li>企業健診</li>
+              <li>自治体健診</li>
+              <li>各種検診</li>
+            </ul>
           </li>
           <li class="card">
-            <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M14 14.5V5a2 2 0 0 0-4 0v9.5a4 4 0 1 0 4 0z"/><path d="M12 10v6.5"/><path d="M17 6h2.5M17 9.5h2.5"/></svg></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>
             <h3>発熱・感染症外来</h3>
-            <p>専用の動線でご案内し、抗原検査にも対応します。まずはお電話でご相談ください。</p>
-            <ul class="symptoms" aria-label="発熱・感染症外来の主な対象"><li>発熱</li><li>インフル・コロナ検査</li><li>専用待機スペース</li></ul>
+            <p>発熱や感染症が疑われる方に、配慮しながら診察します。</p>
+            <ul class="symptom-tags" aria-label="発熱・感染症外来の主な症状">
+              <li>発熱</li>
+              <li>新型コロナ</li>
+              <li>インフルエンザ</li>
+            </ul>
           </li>
         </ul>
       </div>
@@ -176,26 +194,31 @@
     <!-- 5. reserve -->
     <section class="reserve" id="reserve">
       <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">RESERVATION</p>
+          <h2>診療のご予約</h2>
+        </div>
         <div class="reserve-inner">
           <div class="reserve-card reserve-web">
-            <p class="label">当日予約可</p>
-            <h2><span class="line">WEBで24時間</span><span class="line">かんたん診療予約</span></h2>
-            <p>スマートフォンやパソコンから、いつでもご予約いただけます。当日の予約も可能です。待ち時間を減らして、ゆとりを持ってご来院ください。</p>
-            <a class="btn btn-primary btn-arrow" href="#reserve">WEB予約へ進む <svg class="arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false"><path d="M3 9h12M10.5 4.5L15 9l-4.5 4.5"/></svg></a>
+            <span class="reserve-badge">24時間受付</span>
+            <h3>WEB予約</h3>
+            <p>スマートフォンやパソコンから、いつでもご予約いただけます。待ち時間を減らして、ゆとりを持ってご来院ください。</p>
+            <a class="btn btn-primary" href="#reserve">WEB予約へ進む</a>
           </div>
           <div class="reserve-card reserve-tel">
-            <h3>お電話でのご予約・ご相談</h3>
+            <span class="reserve-badge reserve-badge-alt">受付時間内</span>
+            <h3>電話予約</h3>
             <a class="reserve-tel-number" href="tel:0312345678">03-1234-5678</a>
-            <p class="reserve-tel-time">受付時間：平日 9:00〜18:00 / 土曜 9:00〜12:30</p>
-            <p class="reserve-tel-note">症状やご不安なことも、お気軽にご相談ください。</p>
+            <p class="reserve-tel-time">受付時間：午前 9:00〜12:30 / 午後 14:30〜18:00<br>（休診日：木曜・日曜・祝日）</p>
           </div>
         </div>
         <div class="first-visit">
-          <p class="first-visit-title">初めて受診される方へ｜当日の持ち物</p>
+          <h3>はじめて受診される方へ（持ち物）</h3>
           <ul class="first-visit-list">
-            <li><svg class="check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9"/><path d="M5 9.4l2.7 2.6L13 6.6"/></svg>マイナ保険証（または資格確認書）</li>
-            <li><svg class="check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9"/><path d="M5 9.4l2.7 2.6L13 6.6"/></svg>お薬手帳</li>
-            <li><svg class="check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9"/><path d="M5 9.4l2.7 2.6L13 6.6"/></svg>子ども医療費受給者証（小児科の方）</li>
+            <li><svg class="point-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>健康保険証（またはマイナ保険証）</li>
+            <li><svg class="point-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>お薬手帳</li>
+            <li><svg class="point-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>お子さまの医療証・母子健康手帳</li>
+            <li><svg class="point-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>紹介状・健診結果（お持ちの方）</li>
           </ul>
         </div>
       </div>
@@ -205,42 +228,52 @@
     <section class="section doctor" id="doctor">
       <div class="container two-col">
         <div class="col-image">
-          <img src="images/doctor.jpg" width="896" height="1200" alt="院長 佐藤花子のポートレート" loading="lazy">
+          <img src="images/doctor.jpg" alt="院長 佐藤花子のポートレート" decoding="async">
         </div>
         <div class="col-text">
           <p class="eyebrow">DOCTOR</p>
           <h2>医師紹介</h2>
           <p class="doctor-name">院長 <strong>佐藤 花子</strong></p>
-          <p>「話しやすく、わかりやすい」診療を心がけ、患者さんとご家族が納得して治療を選べるよう、丁寧な説明を大切にしています。</p>
-          <dl class="career">
-            <div><dt>2004年</dt><dd>医科大学 医学部 卒業</dd></div>
-            <div><dt>2004〜2012年</dt><dd>大学附属病院 内科・小児科にて研修・勤務</dd></div>
-            <div><dt>2012〜2019年</dt><dd>総合病院 内科 医長（生活習慣病・小児診療を担当）</dd></div>
-            <div><dt>2019年</dt><dd>さくら台内科クリニック 開院</dd></div>
+          <p>内科と小児科の両方を診る立場から、ご家族の健康を長く見守るかかりつけ医でありたいと考えています。「話しやすく、わかりやすい」診療を心がけ、患者さんとご家族が納得して治療を選べるよう、丁寧な説明を大切にしています。</p>
+          <dl class="profile">
+            <div>
+              <dt>経歴</dt>
+              <dd>
+                <ul>
+                  <li>医学部卒業後、大学病院の内科・小児科で臨床に従事</li>
+                  <li>総合病院の内科にて、生活習慣病を中心に一般内科の診療を担当</li>
+                  <li>地域の基幹病院で小児科外来を兼任</li>
+                  <li>さくら台内科クリニック 院長就任</li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>資格・所属学会</dt>
+              <dd>
+                <ul>
+                  <li>日本内科学会 認定内科医</li>
+                  <li>日本小児科学会 小児科専門医</li>
+                  <li>日本糖尿病学会 会員</li>
+                  <li>日本感染症学会 会員</li>
+                </ul>
+              </dd>
+            </div>
           </dl>
-          <h3 class="sub-title">資格・所属学会</h3>
-          <ul class="qualifications">
-            <li>日本内科学会 総合内科専門医</li>
-            <li>日本小児科学会 専門医</li>
-            <li>さくら台地域医師会 理事</li>
-          </ul>
         </div>
       </div>
-
-      <div class="container">
-        <div class="facility">
-          <div class="facility-image">
-            <img src="images/clinic-care.jpg" width="1200" height="669" alt="落ち着いた雰囲気の処置・診察コーナー">
-          </div>
-          <div class="facility-text">
-            <p class="eyebrow">ENVIRONMENT</p>
-            <h3>安心して通える院内環境</h3>
-            <ul class="facility-list">
-              <li><strong>バリアフリー設計</strong><span>段差のない院内で、ベビーカーや車いすのままご来院いただけます。</span></li>
-              <li><strong>キッズスペースと感染対策</strong><span>お子さまが過ごせるスペースを設け、待合室の換気・消毒を徹底しています。</span></li>
-              <li><strong>丁寧な検査説明</strong><span>検査の目的や流れを事前にご説明し、不安なく受けていただけます。</span></li>
-            </ul>
-          </div>
+      <div class="container facility">
+        <div class="facility-image">
+          <img src="images/clinic-care.jpg" alt="落ち着いた雰囲気の処置・診察コーナー" decoding="async">
+        </div>
+        <div class="facility-text">
+          <p class="eyebrow">FACILITY</p>
+          <h3>安心して通える院内環境</h3>
+          <p>はじめての方やお子さまも、緊張せずに過ごせるよう、院内の空間づくりにも配慮しています。</p>
+          <ul class="facility-points">
+            <li><strong>清潔で落ち着いた空間</strong>診察室や待合室は、こまめな清掃と換気で清潔に保っています。</li>
+            <li><strong>付き添いの方も安心</strong>お子さま連れでも過ごしやすい、ゆとりのある配置です。</li>
+            <li><strong>プライバシーへの配慮</strong>診察や処置は、周囲を気にせずお話しいただける空間で行います。</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -280,58 +313,30 @@
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- 7.5 faq -->
     <section class="section faq" id="faq">
-      <div class="container faq-container">
+      <div class="container">
         <div class="section-head">
           <p class="eyebrow">FAQ</p>
           <h2>よくある質問</h2>
         </div>
         <div class="faq-list">
-          <div class="faq-item">
-            <h3 class="faq-heading">
-              <button class="faq-q" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
-                <span class="faq-q-text"><span class="faq-mark" aria-hidden="true">Q</span>初診時に必要な持ち物を教えてください。</span>
-                <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
-              <div class="faq-a-inner"><p>健康保険証（またはマイナ保険証）、お薬手帳、お持ちの方は各種医療証（子ども医療証など）をご持参ください。健診結果や他院の紹介状がある場合は、あわせてお持ちいただくと診察がスムーズです。お子さまの場合は母子健康手帳もお持ちください。</p></div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-heading">
-              <button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
-                <span class="faq-q-text"><span class="faq-mark" aria-hidden="true">Q</span>予約なしでも受診できますか？</span>
-                <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
-              <div class="faq-a-inner"><p>予約なしでも受診いただけますが、混雑状況によってお待ちいただく場合があります。WEB予約をご利用いただくと待ち時間を短くできますので、お時間が決まっている方はぜひご利用ください。</p></div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-heading">
-              <button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
-                <span class="faq-q-text"><span class="faq-mark" aria-hidden="true">Q</span>子どもの予防接種は同時接種できますか？</span>
-                <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
-              <div class="faq-a-inner"><p>複数のワクチンの同時接種に対応しています。お子さまの月齢・接種歴・体調をふまえて、医師が無理のない接種スケジュールをご提案しますので、母子健康手帳をご持参のうえご相談ください。予防接種は事前のご予約をお願いしています。</p></div>
-            </div>
-          </div>
-          <div class="faq-item">
-            <h3 class="faq-heading">
-              <button class="faq-q" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
-                <span class="faq-q-text"><span class="faq-mark" aria-hidden="true">Q</span>駐車場はありますか？ベビーカーでも来院できますか？</span>
-                <svg class="faq-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5l5 5 5-5"/></svg>
-              </button>
-            </h3>
-            <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
-              <div class="faq-a-inner"><p>当院には3台分の駐車場があります。満車の際は近隣のコインパーキングをご利用ください。院内は段差のないバリアフリー設計のため、ベビーカーのままご来院いただけます。</p></div>
-            </div>
-          </div>
+          <details class="faq-item">
+            <summary>予約をしなくても受診できますか？</summary>
+            <p>予約なしでもご来院いただけますが、WEB予約・電話予約の方を優先してご案内しています。お待ち時間を減らすためにも、ご予約をおすすめします。</p>
+          </details>
+          <details class="faq-item">
+            <summary>初めて受診する際の持ち物を教えてください。</summary>
+            <p>健康保険証（またはマイナ保険証）、お薬手帳をお持ちください。お子さまの場合は、医療証や母子健康手帳があればあわせてお持ちください。</p>
+          </details>
+          <details class="faq-item">
+            <summary>診療時間と休診日を教えてください。</summary>
+            <p>午前は 9:00〜12:30（月・火・水・金・土）、午後は 14:30〜18:00（月・火・水・金）です。休診日は木曜・日曜・祝日です。</p>
+          </details>
+          <details class="faq-item">
+            <summary>駐車場はありますか？</summary>
+            <p>3台分の駐車場をご用意しています。電車でお越しの場合は、さくら台駅 東口から徒歩5分です。</p>
+          </details>
         </div>
       </div>
     </section>
@@ -342,68 +347,55 @@
         <div class="col-text">
           <p class="eyebrow">ACCESS</p>
           <h2>アクセス</h2>
-          <dl class="access-info">
-            <div><dt>住所</dt><dd>〒123-4567<br>東京都さくら台区さくら台1-2-3</dd></div>
-            <div><dt>最寄り駅</dt><dd>さくら台駅 東口 徒歩5分</dd></div>
-            <div><dt>駐車場</dt><dd>医院前に3台（ベビーカーそのまま入室可）</dd></div>
-          </dl>
+          <address>
+            〒123-4567<br>
+            東京都さくら台区さくら台1-2-3
+          </address>
+          <ul class="access-list">
+            <li>さくら台駅 東口から徒歩5分</li>
+            <li>駐車場あり（3台）</li>
+          </ul>
+          <ol class="route-steps" aria-label="駅からの道順">
+            <li>さくら台駅の改札を出て、東口へ</li>
+            <li>駅前通りを南へ、まっすぐ進みます</li>
+            <li>さくら台通りの交差点を左（東）へ</li>
+            <li>右手に当院があります</li>
+          </ol>
         </div>
         <div class="col-map">
-          <!-- 外部iframeに依存しない静的アクセスマップ -->
-          <div class="map-scroll" role="region" aria-label="アクセスマップ（狭い画面では横にスクロールできます）" tabindex="0">
-            <svg class="map" viewBox="0 0 560 400" role="img" aria-labelledby="map-title map-desc">
-              <title id="map-title">さくら台内科クリニックへのアクセスマップ</title>
-              <desc id="map-desc">さくら台駅東口のロータリーから、さくら通りを東へ進み、スーパーの前の交差点を過ぎるとクリニックです。徒歩約5分。医院前に駐車場が3台あります。</desc>
-              <rect width="560" height="400" fill="#EBF2F5"/>
-              <g fill="#F6F8F7" stroke="#DCE4E8">
-                <rect x="14" y="14" width="150" height="100" rx="8"/>
-                <rect x="180" y="14" width="150" height="100" rx="8"/>
-                <rect x="386" y="14" width="160" height="100" rx="8"/>
-                <rect x="214" y="126" width="120" height="96" rx="8"/>
-                <rect x="386" y="126" width="160" height="96" rx="8"/>
-                <rect x="14" y="278" width="150" height="108" rx="8"/>
-                <rect x="180" y="278" width="150" height="108" rx="8"/>
-                <rect x="386" y="278" width="160" height="108" rx="8"/>
-              </g>
-              <g fill="#FFFFFF">
-                <rect x="0" y="237" width="560" height="26"/>
-                <rect x="347" y="0" width="26" height="400"/>
-                <rect x="161" y="190" width="18" height="50"/>
-                <circle cx="170" cy="170" r="32"/>
-              </g>
-              <circle cx="170" cy="170" r="13" fill="#E9F3EF" stroke="#3B7D6A" stroke-width="1.5"/>
-              <text x="170" y="122" text-anchor="middle" font-size="13" fill="#162B3A">東口ロータリー</text>
-              <rect x="18" y="142" width="98" height="56" rx="8" fill="#1F5E88"/>
-              <text x="67" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">さくら台駅</text>
-              <text x="67" y="187" text-anchor="middle" font-size="12" fill="#FFFFFF">東口 ▶</text>
-              <text x="64" y="255" font-size="13" fill="#162B3A" fill-opacity="0.7">さくら通り</text>
-              <path d="M170 202V250H440" fill="none" stroke="#3B7D6A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/>
-              <path d="M452 250l-10-6v12z" fill="#3B7D6A"/>
-              <rect x="222" y="206" width="92" height="24" rx="12" fill="#3B7D6A"/>
-              <text x="268" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">徒歩約5分</text>
-              <circle cx="360" cy="250" r="7" fill="#FFFFFF" stroke="#1F5E88" stroke-width="3"/>
-              <text x="382" y="232" font-size="12" fill="#162B3A">さくら台1丁目 交差点</text>
-              <rect x="392" y="140" width="100" height="60" rx="8" fill="#E9F3EF" stroke="#3B7D6A"/>
-              <text x="442" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#162B3A">スーパー</text>
-              <text x="442" y="187" text-anchor="middle" font-size="12" fill="#162B3A">さくらマート</text>
-              <rect x="392" y="130" width="34" height="18" rx="9" fill="#3B7D6A"/>
-              <text x="409" y="143" text-anchor="middle" font-size="11" fill="#FFFFFF">目印</text>
-              <rect x="432" y="290" width="104" height="62" rx="8" fill="#FFFFFF" stroke="#1F5E88" stroke-width="2"/>
-              <text x="484" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#162B3A">さくら台内科</text>
-              <text x="484" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#162B3A">クリニック</text>
-              <g transform="translate(470 290)">
-                <path d="M0 0C-10-14-16-20-16-28A16 16 0 1 1 16-28C16-20 10-14 0 0Z" fill="#1F5E88"/>
-                <circle cy="-28" r="6" fill="#FFFFFF"/>
-              </g>
-              <rect x="386" y="296" width="36" height="46" rx="6" fill="#1F5E88"/>
-              <text x="404" y="318" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">P</text>
-              <text x="404" y="335" text-anchor="middle" font-size="12" fill="#FFFFFF">3台</text>
-              <g transform="translate(528 40)">
-                <path d="M0-14L7 6 0 2-7 6z" fill="#1F5E88"/>
-                <text y="24" text-anchor="middle" font-size="11" fill="#162B3A">N</text>
-              </g>
-            </svg>
-          </div>
+          <!-- 外部サービスに依存しない静的アクセスマップ -->
+          <svg class="map" viewBox="0 0 560 380" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title">アクセスマップ</title>
+            <desc id="map-desc">さくら台駅 東口を出て、駅前通りを南へ進み、さくら台通りを東へ曲がると、右手に当院があります。徒歩約5分です。</desc>
+            <rect class="map-bg" width="560" height="380"/>
+            <g class="map-blocks">
+              <rect x="24" y="80" width="160" height="56" rx="8"/><rect x="24" y="164" width="160" height="70" rx="8"/>
+              <rect x="224" y="80" width="180" height="56" rx="8"/><rect x="224" y="164" width="180" height="70" rx="8"/>
+              <rect x="24" y="268" width="160" height="90" rx="8"/><rect x="224" y="268" width="180" height="90" rx="8"/>
+              <rect x="444" y="80" width="92" height="56" rx="8"/><rect x="444" y="164" width="92" height="70" rx="8"/>
+            </g>
+            <rect class="map-park" x="444" y="268" width="92" height="90" rx="8"/>
+            <text class="map-label map-label-park" x="490" y="318" text-anchor="middle">さくら台公園</text>
+            <g class="map-road-edge"><path d="M200 62V380M420 62V380M0 250H560"/><path d="M0 150H560" class="map-road-minor"/></g>
+            <g class="map-road"><path d="M200 62V380M420 62V380M0 250H560"/><path d="M0 150H560" class="map-road-minor"/></g>
+            <path class="map-rail" d="M0 40H560"/><path class="map-rail-tick" d="M0 40H560"/>
+            <rect class="map-station" x="96" y="14" width="104" height="46" rx="8"/>
+            <text class="map-label-strong" x="148" y="42" text-anchor="middle">さくら台駅</text>
+            <text class="map-label" x="214" y="78">東口</text>
+            <text class="map-label map-label-road" x="100" y="254" text-anchor="middle">さくら台通り</text>
+            <text class="map-label map-label-road" transform="translate(176 190) rotate(-90)" text-anchor="middle">駅前通り</text>
+            <path class="map-route" d="M200 62V250H335"/>
+            <circle class="map-start" cx="200" cy="62" r="6"/>
+            <g class="map-bubble"><rect x="214" y="190" width="76" height="26" rx="13"/><text x="252" y="208" text-anchor="middle">徒歩約5分</text></g>
+            <rect class="map-clinic" x="300" y="268" width="70" height="40" rx="6"/>
+            <path class="map-pin" d="M335 262c-9-9-12-14-12-19a12 12 0 0 1 24 0c0 5-3 10-12 19z"/>
+            <circle class="map-pin-dot" cx="335" cy="243" r="4.5"/>
+            <text class="map-label-strong" x="318" y="336" text-anchor="middle">さくら台内科クリニック</text>
+            <rect class="map-parking" x="378" y="272" width="22" height="22" rx="4"/>
+            <text class="map-parking-text" x="389" y="288" text-anchor="middle">P</text>
+            <g class="map-north"><path d="M522 28l8 20-8-5-8 5z"/><text x="522" y="66" text-anchor="middle">N</text></g>
+          </svg>
+          <p class="map-note">※ 簡易マップです。縮尺は実際と異なります。</p>
         </div>
       </div>
     </section>
@@ -414,8 +406,16 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-about">
-        <p class="logo logo-footer"><svg class="logo-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect class="mark-cross" x="10" y="3" width="8" height="22" rx="3"/><rect class="mark-cross" x="3" y="10" width="22" height="8" rx="3"/><path class="mark-leaf" d="M20 9C20 4.5 22.5 2.5 26 2.5C26 6.2 24 9 20 9Z"/></svg><span>さくら台内科クリニック</span></p>
+        <p class="logo logo-footer">
+          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <circle class="logo-mark-bg" cx="20" cy="20" r="20"/>
+          <path class="logo-mark-cross" d="M17 9h6a2 2 0 0 1 2 2v6h6a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-6v6a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-6H9a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h6v-6a2 2 0 0 1 2-2z" transform="translate(1.5 1.5) scale(.85)"/>
+          <path class="logo-mark-petal" d="M31 3c4 1 6 5 5 9-4-1-6-5-5-9z"/>
+        </svg>
+          <span class="logo-text">さくら台内科クリニック</span>
+        </p>
         <p>内科・小児科の地域かかりつけ医院。<br>あなたと家族の「いつもの」を支えます。</p>
+        <p class="footer-contact">〒123-4567 東京都さくら台区さくら台1-2-3<br>TEL <a href="tel:0312345678">03-1234-5678</a></p>
       </div>
       <nav class="footer-nav" aria-label="サイトマップ">
         <p class="footer-title">サイトマップ</p>
@@ -435,15 +435,16 @@
             <tr><th scope="row">午後 14:30〜18:00</th><td>月 火 水 金</td></tr>
           </tbody>
         </table>
+        <p class="footer-closed">休診日：木曜・日曜・祝日</p>
       </div>
     </div>
     <p class="copyright"><small>&copy; 2026 さくら台内科クリニック</small></p>
   </footer>
 
-  <!-- スマホ用 固定CTA -->
-  <div class="mobile-fixed-cta">
-    <a class="btn btn-outline" href="tel:0312345678"><svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>電話する</a>
-    <a class="btn btn-primary" href="#reserve">WEB予約</a>
+  <!-- 10. mobile-fixed-cta -->
+  <div class="mobile-cta">
+    <a class="mobile-cta-tel" href="tel:0312345678"><svg class="mobile-cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>電話する</a>
+    <a class="mobile-cta-web" href="#reserve">WEB予約</a>
   </div>
 
   <script src="js/main.js" defer></script>
