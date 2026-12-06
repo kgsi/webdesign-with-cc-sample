@@ -2,246 +2,181 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NOVARC Inc. | ニュース</title>
-  <meta name="description" content="NOVARC Inc. のお知らせ、IR、サステナビリティ、テクノロジーに関する最新のニュース一覧です。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ニュース | NOVARC Inc.</title>
+  <meta name="description" content="NOVARC Inc. のニュース一覧。お知らせ、IR、サステナビリティ、テクノロジーの最新情報をお届けします。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0B1320">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NOVARC Inc.">
-  <meta property="og:title" content="NOVARC Inc. | ニュース">
-  <meta property="og:description" content="NOVARC Inc. のお知らせ、IR、サステナビリティ、テクノロジーに関する最新のニュース一覧です。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="ニュース | NOVARC Inc.">
+  <meta property="og:description" content="NOVARC Inc. のニュース一覧。お知らせ、IR、サステナビリティ、テクノロジーの最新情報をお届けします。">
+  <!-- TODO(公開前): og:image と og:url は https:// から始まる絶対URLに差し替える（相対パスだとSNSで画像が表示されない） -->
   <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:image:alt" content="NOVARC Inc. のイメージ写真">
+  <meta property="og:url" content="https://example.com/news.html">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%230B1320'/%3E%3Cpath d='M9 24V8h3l8 11V8h3v16h-3L12 13v11z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    // 色は tone.md の8色に限定する（extend ではなく上書きし、他の色を使えなくする）
-    tailwind.config = {
-      theme: {
-        colors: {
-          transparent: 'transparent',
-          current: 'currentColor',
-          'navy-950': '#0B1320',
-          'navy-900': '#111B27',
-          'teal-900': '#1F3537',
-          'slate-700': '#334155',
-          'slate-500': '#64748B',
-          'slate-200': '#E2E8F0',
-          white: '#FFFFFF',
-          accent: '#2563EB',
-        },
-        fontFamily: {
-          sans: ['"Noto Sans JP"', 'sans-serif'],
-        },
-        extend: {
-          maxWidth: { container: '1280px' },
-        },
-      },
-    };
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
-<body class="bg-white font-sans text-navy-900 text-[16px] leading-[28px] antialiased">
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
 
-  <!-- 1. ヘッダー -->
-  <header class="bg-navy-950 border-b border-slate-700">
-    <div class="mx-auto flex h-[72px] max-w-container items-center justify-between px-6 lg:px-20">
-      <a href="index.html" class="text-[20px] font-bold tracking-[0.2em] text-white">NOVARC</a>
-
-      <nav class="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="グローバルナビゲーション">
-        <a href="index.html#about" class="text-[14px] text-slate-200 hover:text-white">企業情報</a>
-        <a href="index.html#business" class="text-[14px] text-slate-200 hover:text-white">事業紹介</a>
-        <a href="index.html#technology" class="text-[14px] text-slate-200 hover:text-white">テクノロジー</a>
-        <a href="index.html#sustainability" class="text-[14px] text-slate-200 hover:text-white">サステナビリティ</a>
-        <a href="index.html#ir" class="text-[14px] text-slate-200 hover:text-white">IR情報</a>
-        <a href="#" class="text-[14px] text-slate-200 hover:text-white">採用情報</a>
-        <a href="news.html" class="text-[14px] text-white" aria-current="page">ニュース</a>
+  <!-- ヘッダー（index.html と同一） -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="NOVARC トップへ">NOVARC</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-nav">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="visually-hidden">メニューを開く</span>
+      </button>
+      <nav id="global-nav" class="global-nav" aria-label="グローバルナビゲーション">
+        <ul class="global-nav__list">
+          <li><a href="index.html#about">企業情報</a></li>
+          <li><a href="index.html#business">事業紹介</a></li>
+          <li><a href="index.html#technology">テクノロジー</a></li>
+          <li><a href="index.html#sustainability">サステナビリティ</a></li>
+          <li><a href="index.html#ir">IR情報</a></li>
+          <li><a href="#">採用情報</a></li>
+          <li><a href="news.html" aria-current="page">ニュース</a></li>
+        </ul>
+        <div class="global-nav__actions">
+          <span class="lang" aria-label="言語切替"><span class="lang__current">JP</span> / EN</span>
+          <a class="btn btn--primary btn--sm" href="#">お問い合わせ</a>
+        </div>
       </nav>
-
-      <div class="flex items-center gap-6">
-        <p class="hidden lg:block text-[12px] leading-[20px] text-slate-200/70 tracking-[0.1em]">
-          <span class="text-white">JP</span> / <span>EN</span>
-        </p>
-        <a href="#" class="hidden lg:inline-flex h-10 items-center rounded-sm bg-white px-5 text-[14px] font-medium text-navy-950 hover:bg-slate-200">お問い合わせ</a>
-        <!-- 768px以下：ハンバーガー（開閉は実装しない） -->
-        <button type="button" class="lg:hidden flex h-10 w-10 items-center justify-center text-white" aria-label="メニュー">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        </button>
-      </div>
     </div>
   </header>
 
-  <main>
-    <!-- 2. 下層ページの見出し -->
-    <section class="bg-navy-950 py-16 lg:py-24">
-      <div class="mx-auto max-w-container px-6 lg:px-20">
-        <p class="text-[12px] leading-[20px] tracking-[0.2em] uppercase text-slate-200/70">News</p>
-        <h1 class="mt-2 text-[32px] font-bold leading-[44px] text-white lg:text-[40px] lg:leading-[56px]">ニュース</h1>
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow eyebrow--on-dark">NEWS</p>
+        <h1 id="page-title" class="page-head__title">ニュース</h1>
       </div>
     </section>
 
-    <!-- 3. 絞り込み＋記事リスト＋ページネーション -->
-    <section class="bg-white py-16 lg:py-24">
-      <div class="mx-auto max-w-container px-6 lg:px-20">
-        <!-- Tagの絞り込み風ラベル（絞り込みは実装しない） -->
-        <ul class="flex flex-wrap gap-2" aria-label="カテゴリー">
-          <li><a href="#" class="rounded-sm border border-accent bg-accent px-2 text-[12px] leading-[20px] text-white" aria-current="true">すべて</a></li>
-          <li><a href="#" class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent hover:bg-accent hover:text-white">お知らせ</a></li>
-          <li><a href="#" class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent hover:bg-accent hover:text-white">IR</a></li>
-          <li><a href="#" class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent hover:bg-accent hover:text-white">サステナビリティ</a></li>
-          <li><a href="#" class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent hover:bg-accent hover:text-white">テクノロジー</a></li>
+    <section class="section section--white">
+      <div class="container">
+        <ul class="filter-tabs" aria-label="カテゴリで絞り込み">
+          <li><button class="filter-tab" type="button" data-filter="all" aria-pressed="true">すべて</button></li>
+          <li><button class="filter-tab" type="button" data-filter="info" aria-pressed="false">お知らせ</button></li>
+          <li><button class="filter-tab" type="button" data-filter="ir" aria-pressed="false">IR</button></li>
+          <li><button class="filter-tab" type="button" data-filter="sustainability" aria-pressed="false">サステナビリティ</button></li>
+          <li><button class="filter-tab" type="button" data-filter="technology" aria-pressed="false">テクノロジー</button></li>
         </ul>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite">10件を表示</p>
 
-        <ul class="mt-10 border-t border-slate-200">
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-08-28" class="text-[12px] leading-[20px] text-slate-500">2026.08.28</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">IR</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">2027年3月期 第1四半期決算短信を公開しました</p>
-            </a>
+        <ul class="news-list" id="news-list">
+          <li class="news-item" data-category="ir">
+            <time class="news-item__date" datetime="2026-11-28">2026.11.28</time>
+            <span class="tag">IR</span>
+            <a class="news-item__title" href="#">2027年3月期 第2四半期決算短信を公開しました</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-08-12" class="text-[12px] leading-[20px] text-slate-500">2026.08.12</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">テクノロジー</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">次世代データセンター向け液冷プラットフォーム「NOVARC Flow」を発表</p>
-            </a>
+          <li class="news-item" data-category="technology">
+            <time class="news-item__date" datetime="2026-11-14">2026.11.14</time>
+            <span class="tag">テクノロジー</span>
+            <a class="news-item__title" href="#">次世代光ネットワークの実証実験で伝送容量2倍を達成</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-07-30" class="text-[12px] leading-[20px] text-slate-500">2026.07.30</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">サステナビリティ</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">統合報告書2026を公開しました</p>
-            </a>
+          <li class="news-item" data-category="sustainability">
+            <time class="news-item__date" datetime="2026-10-30">2026.10.30</time>
+            <span class="tag">サステナビリティ</span>
+            <a class="news-item__title" href="#">再生可能エネルギー比率100%のデータセンター運用を開始</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-07-15" class="text-[12px] leading-[20px] text-slate-500">2026.07.15</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">お知らせ</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">本社オフィスを移転しました</p>
-            </a>
+          <li class="news-item" data-category="info">
+            <time class="news-item__date" datetime="2026-10-12">2026.10.12</time>
+            <span class="tag">お知らせ</span>
+            <a class="news-item__title" href="#">本社オフィス移転のお知らせ</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-06-24" class="text-[12px] leading-[20px] text-slate-500">2026.06.24</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">IR</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">第38回定時株主総会を開催しました</p>
-            </a>
+          <li class="news-item" data-category="ir">
+            <time class="news-item__date" datetime="2026-09-25">2026.09.25</time>
+            <span class="tag">IR</span>
+            <a class="news-item__title" href="#">2026年12月開催の定時株主総会の招集通知を掲載しました</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-06-03" class="text-[12px] leading-[20px] text-slate-500">2026.06.03</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">テクノロジー</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">自律型ネットワーク制御システムの実証実験を九州エリアで開始</p>
-            </a>
+          <li class="news-item" data-category="technology">
+            <time class="news-item__date" datetime="2026-09-08">2026.09.08</time>
+            <span class="tag">テクノロジー</span>
+            <a class="news-item__title" href="#">自律型データセンター制御を国内3拠点へ展開</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-05-20" class="text-[12px] leading-[20px] text-slate-500">2026.05.20</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">お知らせ</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">コーポレートサイトをリニューアルしました</p>
-            </a>
+          <li class="news-item" data-category="sustainability">
+            <time class="news-item__date" datetime="2026-08-20">2026.08.20</time>
+            <span class="tag">サステナビリティ</span>
+            <a class="news-item__title" href="#">2030年カーボンニュートラル達成に向けたロードマップを公開</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-05-13" class="text-[12px] leading-[20px] text-slate-500">2026.05.13</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">IR</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">2026年3月期 決算説明会の資料と動画を公開しました</p>
-            </a>
+          <li class="news-item" data-category="info">
+            <time class="news-item__date" datetime="2026-07-31">2026.07.31</time>
+            <span class="tag">お知らせ</span>
+            <a class="news-item__title" href="#">夏季休業のお知らせ</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-04-22" class="text-[12px] leading-[20px] text-slate-500">2026.04.22</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">サステナビリティ</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">北海道データセンターの電力を100%再生可能エネルギーに切り替えました</p>
-            </a>
+          <li class="news-item" data-category="technology">
+            <time class="news-item__date" datetime="2026-07-15">2026.07.15</time>
+            <span class="tag">テクノロジー</span>
+            <a class="news-item__title" href="#">グリッド統合エネルギーAIの需給予測精度を向上</a>
           </li>
-          <li class="border-b border-slate-200">
-            <a href="#" class="flex flex-col gap-2 py-5 lg:flex-row lg:items-center lg:gap-8">
-              <div class="flex items-center gap-4 lg:w-[240px] lg:shrink-0">
-                <time datetime="2026-04-01" class="text-[12px] leading-[20px] text-slate-500">2026.04.01</time>
-                <span class="rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent">お知らせ</span>
-              </div>
-              <p class="text-navy-900 hover:text-accent">2026年度 入社式を開催しました</p>
-            </a>
+          <li class="news-item" data-category="ir">
+            <time class="news-item__date" datetime="2026-06-30">2026.06.30</time>
+            <span class="tag">IR</span>
+            <a class="news-item__title" href="#">統合報告書2026を公開しました</a>
           </li>
         </ul>
 
-        <!-- ページネーション（DESIGN.md未定義のため、テキストリンクの部品だけで構成） -->
-        <nav class="mt-12" aria-label="ページネーション">
-          <ul class="flex items-center justify-center gap-6">
-            <li><span class="font-medium text-navy-900" aria-current="page">1</span></li>
-            <li><a href="#" class="text-accent hover:underline">2</a></li>
-            <li><a href="#" class="text-accent hover:underline">3</a></li>
-            <li>
-              <a href="#" class="inline-flex items-center gap-2 text-accent hover:underline">次へ<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            </li>
-          </ul>
+        <nav class="pagination" aria-label="ページネーション">
+          <span class="pagination__item pagination__item--current" aria-current="page">1</span>
+          <a class="pagination__item" href="#" aria-label="2ページ目">2</a>
+          <a class="pagination__item" href="#" aria-label="次のページ">→</a>
         </nav>
       </div>
     </section>
   </main>
 
-  <!-- 4. フッター -->
-  <footer class="border-t border-slate-700 bg-navy-950 py-16">
-    <div class="mx-auto max-w-container px-6 lg:px-20">
-      <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-        <div>
-          <p class="text-[20px] font-bold tracking-[0.2em] text-white">NOVARC</p>
-          <p class="mt-3 text-[14px] leading-[24px] text-slate-200">先進的なテクノロジーで、社会インフラの課題を解決する。</p>
-        </div>
-        <nav aria-label="サイトマップ">
-          <ul class="grid grid-cols-2 gap-x-10 gap-y-3 lg:flex lg:gap-8">
-            <li><a href="index.html#about" class="text-[14px] text-slate-200 hover:text-white">企業情報</a></li>
-            <li><a href="index.html#business" class="text-[14px] text-slate-200 hover:text-white">事業紹介</a></li>
-            <li><a href="index.html#technology" class="text-[14px] text-slate-200 hover:text-white">テクノロジー</a></li>
-            <li><a href="index.html#sustainability" class="text-[14px] text-slate-200 hover:text-white">サステナビリティ</a></li>
-            <li><a href="index.html#ir" class="text-[14px] text-slate-200 hover:text-white">IR情報</a></li>
-            <li><a href="#" class="text-[14px] text-slate-200 hover:text-white">採用情報</a></li>
-            <li><a href="news.html" class="text-[14px] text-slate-200 hover:text-white">ニュース</a></li>
-          </ul>
-        </nav>
+  <!-- フッター（index.html と同一） -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="NOVARC トップへ">NOVARC</a>
+        <p>先端技術で、社会インフラの未来を支える。</p>
       </div>
-
-      <div class="mt-12 flex flex-col gap-6 border-t border-slate-700 pt-8 lg:flex-row lg:items-center lg:justify-between">
-        <p class="text-[12px] leading-[20px] text-slate-200/70">© 2026 NOVARC Inc.</p>
-        <ul class="flex items-center gap-5">
-          <li>
-            <a href="#" class="text-slate-200 hover:text-white" aria-label="X">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="text-slate-200 hover:text-white" aria-label="LinkedIn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="#" class="text-slate-200 hover:text-white" aria-label="YouTube">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
-            </a>
-          </li>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="index.html#about">企業情報</a></li>
+          <li><a href="index.html#business">事業紹介</a></li>
+          <li><a href="index.html#technology">テクノロジー</a></li>
+          <li><a href="index.html#sustainability">サステナビリティ</a></li>
         </ul>
-      </div>
+        <ul>
+          <li><a href="index.html#ir">IR情報</a></li>
+          <li><a href="#">採用情報</a></li>
+          <li><a href="news.html" aria-current="page">ニュース</a></li>
+          <li><a href="#">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p class="copyright">© 2026 NOVARC Inc.</p>
+      <ul class="sns">
+        <li>
+          <a href="#" aria-label="X">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2 2 0 014 0v3"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+          </a>
+        </li>
+      </ul>
     </div>
   </footer>
 </body>

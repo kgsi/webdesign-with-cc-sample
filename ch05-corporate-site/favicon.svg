@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- navy-950 (#0B1320) 地に白の N。SVGは CSS 変数を使えないため色を直書き -->
+  <rect width="32" height="32" rx="6" fill="#0B1320"/>
+  <path d="M9.5 24V8h2.6l7.8 11V8h2.6v16h-2.6l-7.8-11v11z" fill="#FFFFFF"/>
+</svg>

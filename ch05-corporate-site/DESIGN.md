@@ -1,129 +1,88 @@
 # NOVARC デザインシステム
 
-第5章5-5の成果物。5-4 の改善版の `index.html` で手作業で決めた内容をルールに昇格させた、人が読む仕様書。Claude Codeに読ませる制作ルールは `CLAUDE.md` にある。実装は `index.html` と `news.html` がこの仕様に従う。
+トップページ（`index.html`）で確定した判断を、下層ページへ引き継ぐための仕様。
+値の正は `css/tokens.css`。ここは「なぜその値か」と「どう使うか」の説明。
 
-## 1. ブランド
+## トーン
 
-| 項目 | 内容 |
-|---|---|
-| 企業名 | NOVARC Inc.（架空） |
-| コンセプトコピー | 信頼を、デザインする。 |
-| サブコピー | 先進的なテクノロジーと確かな実績で、社会の課題を解決し、より良い未来をつくる。 |
-| キーワード | 信頼、先進性、ミニマル、クール、知性、グローバル |
-| ロゴ | 「NOVARC」のテキストワードマーク。20px、Bold、字間 0.2em |
+キーワード：信頼 / 先進性 / ミニマル / クール / 知性 / グローバル。
+ネイビー基調のダーク面＋アクセント青。暖色は混ぜない。重いドロップシャドウは使わず、1px罫線と小さな角丸（4px）でまとめる。
 
-## 2. 色
+## 色（8色のみ）
 
-8色だけを使う。`tailwind.config` の `theme.colors` をこの8色で上書きしているため、定義外の色クラス（`gray-*`、`slate-400` など）は生成されない。
-
-| トークン | HEX | 役割 |
+| トークン | 値 | 用途 |
 |---|---|---|
-| `navy-950` | #0B1320 | ヘッダー、フッター、ヒーローのオーバーレイ、ダーク面のカードの面 |
-| `navy-900` | #111B27 | TECHNOLOGY帯、ライト面の見出しと本文、写真のオーバーレイ（カード） |
-| `teal-900` | #1F3537 | INVESTOR RELATIONS帯 |
-| `slate-700` | #334155 | ダーク面の罫線、ライト面のセカンダリボタンの枠 |
-| `slate-500` | #64748B | ライト面（white）のCaption：日付、英語ラベル |
-| `slate-200` | #E2E8F0 | ダーク面の本文、ライト面の罫線、BUSINESS帯の背景、ダーク面のセカンダリボタンの枠 |
-| `white` | #FFFFFF | ダーク面の見出し、ライト面の背景、ライト面のカードの面 |
-| `accent` | #2563EB | テキストリンク、カードの矢印、Tag、IRリンクの矢印 |
+| `--color-navy-950` | `#0B1320` | ヘッダー、フッター、ヒーロー暗幕、ネイビーボタン、ダーク面のカード |
+| `--color-navy-900` | `#111B27` | TECHNOLOGY帯、ページ見出し帯、ライト面の本文色 |
+| `--color-teal-900` | `#1F3537` | INVESTOR RELATIONS 帯（差し色） |
+| `--color-slate-700` | `#334155` | ダーク面の罫線・枠線、灰地の英語ラベル |
+| `--color-slate-500` | `#64748B` | **白地のみ**のキャプション・日付・英語ラベル |
+| `--color-slate-200` | `#E2E8F0` | ダーク面の本文、ライト面の罫線、BUSINESS 等の灰地 |
+| `--color-white` | `#FFFFFF` | ダーク面の見出し、ライト面の背景、カード面 |
+| `--color-accent` | `#2563EB` | テキストリンク、タグ、矢印、アクティブ状態、主ボタン（ヘッダーのみ） |
 
-面の組み合わせ：
+### コントラスト（WCAG AA 4.5:1 以上が条件）
 
-| 面 | 背景 | 見出し | 本文 | 罫線 |
-|---|---|---|---|---|
-| ダーク | navy-950 / navy-900 / teal-900 | white | slate-200 | slate-700 |
-| ライト | white / slate-200 | navy-900 | navy-900 | slate-200 |
-
-Captionの色は面で変える。white の上は `slate-500`（4.76:1）、slate-200 の上は `slate-700`、ダーク面の上は `slate-200/70`。`slate-500` をダーク面や slate-200 の上に置くとコントラスト比が 4.5:1 を下回る（5-6のチェックで判明）。
-
-写真の上に文字を載せるときは `navy-950/60`（ヒーロー）または `navy-900/60`（カード画像の色調整）のオーバーレイを重ねる。
-
-## 3. 文字
-
-Noto Sans JP（Google Fonts、400 / 500 / 700）。
-
-| 用途 | 1024px以上 | 1023px以下 | ウェイト | クラス |
-|---|---|---|---|---|
-| H1 | 40 / 56 | 32 / 44 | 700 | `text-[32px] leading-[44px] lg:text-[40px] lg:leading-[56px] font-bold` |
-| H2 | 28 / 40 | 24 / 36 | 700 | `text-[24px] leading-[36px] lg:text-[28px] lg:leading-[40px] font-bold` |
-| H3 | 20 / 32 | 同じ | 500 | `text-[20px] leading-[32px] font-medium` |
-| Body | 16 / 28 | 同じ | 400 | body に設定済み |
-| Small | 14 / 24 | 同じ | 400 | `text-[14px] leading-[24px]`（ナビ、フッターのリンク） |
-| Caption | 12 / 20 | 同じ | 400 | `text-[12px] leading-[20px]` |
-
-- 英語ラベル（セクション名）：Caption、`tracking-[0.2em] uppercase` ＋ 面に応じたCaptionの色（white の上 `text-slate-500`、slate-200 の上 `text-slate-700`、ダーク面 `text-slate-200/70`）。H2の直上に置き、H2は `mt-2`
-- 本文の1行は最大 640px（`max-w-[640px]`）
-
-## 4. レイアウト
-
-| 項目 | 値 | クラス |
+| 前景 / 背景 | 比 | 可否 |
 |---|---|---|
-| コンテナ | 1280px | `mx-auto max-w-container` |
-| 左右マージン | 80px（1023px以下は 24px） | `px-6 lg:px-20` |
-| グリッド | 12カラム、ガター 24px | `grid grid-cols-12 gap-6` |
-| セクション縦余白 | 96px（1023px以下は 64px） | `py-16 lg:py-24` |
-| ヘッダー高さ | 72px | `h-[72px]` |
-| レイアウト切替 | 1024px（`lg:`） | 768pxはモバイルレイアウト |
+| white / accent | 5.17 | OK（ボタン文字） |
+| accent / white | 5.17 | OK |
+| slate-500 / white | 4.76 | OK（白地のみ） |
+| slate-700 / slate-200 | 8.40 | OK（灰地のラベル） |
+| navy-900 / slate-200 | 14.08 | OK |
+| slate-200 / navy-950 | 15.10 | OK |
+| slate-200 / teal-900 | 10.50 | OK |
+| accent / slate-200 | 4.19 | **NG**（灰地にアクセント文字を置かない） |
+| accent / navy-950 | 3.60 | **NG**（ダーク面にアクセント文字を置かない） |
+| slate-500 / slate-200 | 3.86 | **NG** |
+| slate-500 / navy-950 | 3.91 | **NG** |
 
-角丸は `rounded-sm`（2px）だけ。影は使わない。罫線は 1px。
+## 書体
 
-## 5. コンポーネント
+- `--font-sans`: Inter ＋ Noto Sans JP（Google Fonts、400/500/700、`display=swap`）。各HTMLの `<head>` で同じ `<link>` を読み込む
+- 本文 16px / 行間 1.8
+- H1（ヒーロー）`clamp(38px, 9vw, 80px)` 太字、行間1.25
+- H2（セクション）`clamp(24px, 3.4vw, 34px)`、行間1.4
+- H3（カード）20px
+- 英語ラベル（eyebrow）13px・太字・字間 .24em・大文字
+- 日本語の見出しは文節ごとに `<span>`（`inline-block`）で包み、1文字だけの折り返しを防ぐ
 
-### プライマリボタン
+## 余白・形・レイアウト
 
-高さ 48px（ヘッダー内は 40px）、`rounded-sm`、`font-medium`、`px-6`。
+- 余白スケール：8 / 16 / 24 / 40 / 64 / 96px（`--space-1`〜`--space-6`）
+- セクション上下余白：スマホ 64px、768px以上 96px
+- コンテナ最大幅 1280px、左右余白とガターは 24px
+- 角丸 4px、罫線 1px（ライト面は slate-200、ダーク面は slate-700）
+- ブレークポイント：768px（2〜3カラム化）、1100px（ナビを横並び化）。確認幅は 390 / 768 / 1280px
 
-- ダーク面：`bg-white text-navy-950 hover:bg-slate-200`
-- ライト面：`bg-navy-950 text-white hover:bg-navy-900`
+## 部品
 
-### セカンダリボタン
-
-高さ 48px、`rounded-sm`、`font-medium`、`px-6`、1pxの枠線。
-
-- ダーク面：`border border-slate-200 text-white hover:bg-white/10`
-- ライト面：`border border-slate-700 text-navy-900 hover:bg-slate-200`
-
-### テキストリンク
-
-`inline-flex items-center gap-2 text-accent hover:underline` ＋ 矢印アイコン。「一覧を見る」のように文末に矢印を置く。
-
-### Tag
-
-`rounded-sm border border-accent px-2 text-[12px] leading-[20px] text-accent`。種類はお知らせ、IR、サステナビリティ、テクノロジー。絞り込みで選択中を表すときは `bg-accent text-white` に反転する。
-
-### カード
-
-`flex flex-col` のリンク。上に 16:9 の画像（`aspect-video w-full object-cover`）、`p-6` の本文部に H3、Body、右下に矢印。矢印は `mt-auto pt-6 flex justify-end text-accent` で下端に固定する。
-
-- ダーク面：`border border-slate-700 bg-navy-950`
-- ライト面：`bg-white`（枠線なし）
-
-### リストの行（NEWS、IRリンク）
-
-`border-b` の罫線で区切る。NEWSの行は日付（Caption、slate-500）＋Tag＋タイトル（Body）。1024px以上は横並びで日付とTagの列幅 240px、1023px以下は2行に折る。
-
-### ページネーション
-
-新しい部品は作らず、テキストリンクの組み合わせで作る。`flex items-center justify-center gap-6` に数字を並べ、現在ページは `font-medium text-navy-900`（リンクにしない、`aria-current="page"`）、他のページと「次へ」はテキストリンク。「次へ」の末尾に矢印アイコン。
-
-### アイコン
-
-24pxのSVG、`fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`。矢印は `M5 12h14M13 6l6 6-6 6`。SNSアイコンは 20px。
-
-## 6. セクションの型
-
-| 型 | 構成 | 使用箇所 |
+| 部品 | クラス | 仕様 |
 |---|---|---|
-| 見出し＋カード3枚 | 英語ラベル、H2、Body 1文、`mt-12` にカード3枚（`lg:col-span-4`） | TECHNOLOGY、BUSINESS |
-| 写真＋テキスト | 写真 6カラム、テキスト 5カラム、間に 1カラム。`lg:items-center` | ABOUT US（写真左）、SUSTAINABILITY（写真右） |
-| 見出し＋リスト | 左 5カラムに見出しとボタン、右 6カラムにリスト | INVESTOR RELATIONS |
-| 下層ページの見出し | 英語ラベル、H1、`py-16 lg:py-24`、背景 navy-950 | news.html |
+| ネイビーボタン | `.btn.btn--navy` | ライト面の標準ボタン。navy-950 地・白文字。ホバーは slate-700 |
+| 主ボタン | `.btn.btn--primary` | accent 地・白文字。**ヘッダーの「お問い合わせ」専用** |
+| 白ボタン / 白枠ボタン | `.btn--light` / `.btn--outline-light` | ダーク面・ヒーロー・IR 帯用 |
+| 小ボタン | `.btn--sm` | 修飾子。カード内、ヘッダー用 |
+| テキストリンク | `.link-arrow` | accent・太字・「→」付き。白地のみ |
+| タグ | `.tag` | accent の1px枠＋accent文字、文字幅ぴったり（`justify-self: start`）。白地のみ |
+| カード（ダーク） | `.card.card--dark` | navy-950 地・slate-700 枠。`.card__num`（01〜）を上に置く |
+| カード（ライト） | `.card.card--light` | 白地・slate-200 枠・16:9 写真＋本文 |
+| 2カラム | `.split` / `.split--reverse` | 写真4:3＋本文。左右反転は DOM 順で行う |
+| 見出しブロック | `.section-head` | eyebrow ＋ H2 ＋ リード |
+| ページ見出し帯 | `.page-head` | 下層ページ先頭。navy-900 地・eyebrow ＋ H1 |
+| ニュース行 | `.news-item` | 日付・タグ・タイトルを1px罫線で区切る |
+| カテゴリタブ | `.filter-tabs` / `.filter-tab` | `<button aria-pressed>`。アクティブは accent の下線。狭い画面では折り返し、横スクロールにしない |
+| ページネーション | `.pagination` | 現在ページは navy-950 地・白文字 |
 
-## 7. ページ
+## 共通パーツ（全ページで同一）
 
-- `index.html`：ヘッダー → ヒーロー → NEWS → TECHNOLOGY → ABOUT US → BUSINESS → SUSTAINABILITY → INVESTOR RELATIONS → フッター
-- `news.html`：ヘッダー → 下層ページの見出し → Tagの絞り込み → 記事リスト → ページネーション → フッター。ヘッダーとフッターは `index.html` と同じマークアップ
+- `<head>`：favicon（`favicon.svg`）・OGP 一式（公開前に `og:image`/`og:url` を絶対URLへ）・Google Fonts → `css/tokens.css` → `css/style.css` → `js/main.js`（defer）
+- ヘッダー・フッターは `index.html` の内容をそのままコピーする。ただし下層ページではページ内リンクを `index.html#about` の形にし、現在ページのリンクに `aria-current="page"` を付ける
+- 採用情報は `#`、お問い合わせは `#`（実装しない）
 
-## 8. 写真
+## アクセシビリティ
 
-クールトーン、高コントラスト、余白を活かす。暖色が入る写真は navy-900/60 のオーバーレイで抑える。出典は `README.md`。
+- 画像は意味のある `alt`、装飾の番号や矢印は `aria-hidden="true"`
+- フォーカスリング（accent 2px）を消さない
+- `prefers-reduced-motion` でアニメーションを止める
+- タップ領域は 40px 以上を目安にする
