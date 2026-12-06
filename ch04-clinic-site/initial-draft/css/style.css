@@ -1,0 +1,322 @@
+/* さくら台内科クリニック トップページ（初稿） */
+
+:root {
+  --color-primary: #1F5E88;
+  --color-primary-light: #D9E8F2;
+  --color-mint: #3B7D6A;
+  --color-pale: #EBF2F5;
+  --color-bg: #F6F8F7;
+  --color-line: #DCE4E8;
+  --color-white: #FFFFFF;
+  --color-ink: #162B3A;
+  --color-muted: #6F8697;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+
+  --radius-s: 12px;
+  --radius-m: 14px;
+  --radius-pill: 999px;
+
+  --font-base: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--color-primary); }
+ul { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p { margin: 0; }
+address { font-style: normal; }
+
+h1 { font-size: 40px; line-height: 1.4; }
+h2 { font-size: 28px; line-height: 1.5; }
+h3 { font-size: 20px; line-height: 1.5; }
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.section { padding: var(--space-6) 0; }
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-mint);
+  margin-bottom: var(--space-1);
+}
+
+.label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+  padding: 4px var(--space-2);
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-2);
+}
+
+.section-head { margin-bottom: var(--space-4); }
+.section-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.text-link { font-weight: 700; text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid transparent;
+  line-height: 1.4;
+}
+.btn-primary { background: var(--color-primary); color: var(--color-white); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-outline { background: var(--color-white); color: var(--color-primary); border-color: var(--color-primary); }
+.btn-outline:hover { background: var(--color-pale); }
+.btn-white { background: var(--color-white); color: var(--color-primary); }
+.btn-white:hover { background: var(--color-pale); }
+.btn-group { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+/* ---------- 1. header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 72px;
+}
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.global-nav ul { display: flex; gap: var(--space-3); }
+.global-nav a { color: var(--color-ink); text-decoration: none; font-weight: 500; font-size: 15px; }
+.global-nav a:hover { color: var(--color-primary); }
+.header-cta { display: flex; align-items: center; gap: var(--space-2); }
+.header-tel { font-weight: 700; font-size: 18px; color: var(--color-ink); text-decoration: none; white-space: nowrap; }
+
+/* ---------- 2. hero ---------- */
+.hero { background: var(--color-pale); padding: var(--space-5) 0; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+.hero .lead { margin-top: var(--space-2); }
+.hero-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+}
+
+/* ---------- two-col (message / doctor / access) ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+.col-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+}
+.col-text h2 { margin-bottom: var(--space-3); }
+.col-text p + p { margin-top: var(--space-2); }
+.col-text .text-link { display: inline-block; margin-top: var(--space-3); }
+
+.doctor { background: var(--color-white); }
+.doctor-name { font-size: 20px; margin-bottom: var(--space-2); }
+.doctor-name strong { font-size: 24px; margin-left: var(--space-1); }
+
+/* ---------- 4. services ---------- */
+.services { background: var(--color-white); }
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+}
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 24px;
+  font-weight: 700;
+}
+.card h3 { margin-bottom: var(--space-1); }
+.card p { font-size: 14px; line-height: 1.7; }
+
+/* ---------- 5. reserve ---------- */
+.reserve { background: var(--color-primary); color: var(--color-white); padding: var(--space-5) 0; }
+.reserve-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+.reserve-web h2 { margin-bottom: var(--space-2); }
+.reserve-web .btn { margin-top: var(--space-3); }
+.reserve-tel {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-m);
+  padding: var(--space-3);
+  text-align: center;
+}
+.reserve-tel-label { font-weight: 700; }
+.reserve-tel-number {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-white);
+  text-decoration: none;
+  line-height: 1.5;
+}
+.reserve-tel-time { font-size: 14px; }
+
+/* ---------- 7. news ---------- */
+.news-list { border-top: 1px solid var(--color-line); }
+.news-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 1px solid var(--color-line);
+}
+.news-list time { font-size: 14px; color: var(--color-muted); white-space: nowrap; }
+.news-list a { color: var(--color-ink); text-decoration: none; }
+.news-list a:hover { color: var(--color-primary); text-decoration: underline; }
+.tag {
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+.tag-alt { background: var(--color-mint); color: var(--color-white); }
+
+/* ---------- 8. access ---------- */
+.access { background: var(--color-white); }
+address { font-size: 18px; font-weight: 500; margin-bottom: var(--space-2); }
+.access-list li { padding-left: 1.2em; position: relative; }
+.access-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-mint);
+}
+.map { width: 100%; height: auto; border-radius: var(--radius-m); border: 1px solid var(--color-line); }
+
+/* ---------- 9. footer ---------- */
+.site-footer { background: var(--color-ink); color: var(--color-white); padding-top: var(--space-5); }
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.4fr;
+  gap: var(--space-4);
+}
+.logo-footer { color: var(--color-white); margin-bottom: var(--space-1); }
+.footer-about p { font-size: 14px; }
+.footer-title { font-weight: 700; margin-bottom: var(--space-1); }
+.footer-nav a { color: var(--color-white); text-decoration: none; font-size: 14px; }
+.footer-nav a:hover { text-decoration: underline; }
+.footer-hours table { border-collapse: collapse; font-size: 14px; }
+.footer-hours th, .footer-hours td { text-align: left; padding: 4px var(--space-2) 4px 0; font-weight: 400; }
+.copyright {
+  margin-top: var(--space-5);
+  padding: var(--space-2) 0;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1024px) {
+  .global-nav { display: none; }
+  .card-list { grid-template-columns: repeat(3, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 767px) {
+  h1 { font-size: 30px; }
+  h2 { font-size: 24px; }
+  .section { padding: var(--space-5) 0; }
+  .header-inner { min-height: 64px; }
+  .logo { font-size: 16px; }
+  .header-tel { display: none; }
+  .hero-inner, .two-col, .reserve-inner, .footer-inner { grid-template-columns: 1fr; gap: var(--space-3); }
+  .two-col { gap: var(--space-4); }
+  .card-list { grid-template-columns: 1fr 1fr; }
+  .card:last-child { grid-column: 1 / -1; }
+  .btn-group .btn { flex: 1 1 100%; }
+  .section-head-row { flex-direction: column; align-items: flex-start; }
+  .news-list li { flex-wrap: wrap; }
+  .news-list a { flex: 1 1 100%; }
+  .reserve-tel-number { font-size: 28px; }
+}
