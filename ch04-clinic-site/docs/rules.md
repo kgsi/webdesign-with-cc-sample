@@ -1,59 +1,34 @@
-# ルールページの定義
+# 制作ルール（Figma `ルール` ページ変数と同期済み）
 
-4-4の成果物の元。Figmaの「ルール」ページに置く変数とコンポーネントの一覧。`get_variable_defs` で読み取れる形と、`DESIGN.md` へ書き写す形の両方の起点になる。
+4-4節でのコントラスト検証（WCAG AA）とルール昇格を反映した最終値です。
 
-## 変数コレクション `clinic`
+## 色（CSSカスタムプロパティ）
 
-### 色（COLOR）
+- `--color-primary`: `#1F5E88`（白文字 6.97:1、`--color-pale` 上 6.15:1）
+- `--color-primary-light`: `#D9E8F2`（診療案内カードアイコン枠・ラベル背景に使用。枠内アイコンは `--color-primary` `#1F5E88` で 5.56:1）
+- `--color-mint`: `#3B7D6A`（白文字 4.85:1、白地・`--color-bg` 上のアクセントに使用。`--color-pale` 上では 4.29:1 で基準未満のため、予約帯の小見出し `.reserve .eyebrow` は `--color-primary` を使用）
+- `--color-pale`: `#EBF2F5`
+- `--color-bg`: `#F6F8F7`
+- `--color-line`: `#DCE4E8`
+- `--color-white`: `#FFFFFF`
+- `--color-ink`: `#162B3A`（白地 14.58:1）
+- `--color-muted`: `#556B7A`（初期値 `#6F8697` は白地 3.80:1・薄青地 3.35:1 で不合格だったため引き上げ。白地 5.57:1、`#F6F8F7` 地 5.22:1、`#EBF2F5` 地 4.92:1）
 
-| 変数名 | 値 | スコープ |
-|---|---|---|
-| color/primary | #2F7FD0 | 面、文字 |
-| color/primary-light | #8FC8F2 | 面 |
-| color/mint | #79BEA7 | 面 |
-| color/pale | #EDF6FA | 面 |
-| color/bg | #F7FBFD | 面 |
-| color/line | #DBE8EF | 線 |
-| color/white | #FFFFFF | 面、文字 |
-| color/ink | #18364D | 文字 |
-| color/muted | #5C7384 | 文字 |
+## 余白・角丸
 
-### 余白（FLOAT）
+- 余白：`8 / 16 / 24 / 40 / 64 / 96px`（`--space-1` 〜 `--space-6`）
+- 角丸：`12 / 14 / 999px`（`--radius-s` / `--radius-m` / `--radius-pill`）
+- コンテナ幅：`max-width: 1120px`（ヘッダー `.site-header .container` のみ `1280px`）
 
-| 変数名 | 値 |
-|---|---|
-| space/xs | 8 |
-| space/sm | 16 |
-| space/md | 24 |
-| space/lg | 40 |
-| space/xl | 64 |
-| space/section | 96 |
+## 書体
 
-### 角丸（FLOAT）
+- 本文（`--font-base`）：`"Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif`
+- 見出し・ロゴ（`--font-heading`）：`"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Noto Sans JP", "Hiragino Sans", Meiryo, sans-serif`（見出しは `letter-spacing: 0.03em〜0.04em`）
+- 外部ネットワーク（Google Fontsなど）へ依存させない設計のため、端末にインストール済みの書体を優先し、未導入環境ではOS標準の丸ゴシック／ゴシック体へフォールバックする前提としています
 
-| 変数名 | 値 |
-|---|---|
-| radius/sm | 12 |
-| radius/md | 14 |
-| radius/pill | 999 |
+## ブレイクポイント
 
-## テキストスタイル
-
-`docs/tone.md` の5段階（H1、H2、H3、Body、Caption）をそのまま登録する。
-
-## コンポーネント
-
-### Button
-
-- バリアント `variant=primary`：面 color/primary、文字 color/white
-- バリアント `variant=secondary`：面 color/white、枠 color/primary 1px、文字 color/primary
-- 高さ 48px、左右パディング 28px、角丸 radius/pill、文字は Body 500
-
-### Card
-
-- 面 color/white、枠 color/line 1px、角丸 radius/md、パディング space/md
-- 上からアイコンの丸（40px、color/mint）、H3、Body。縦の間隔は space/sm
-
-### Tag
-
-- 面 color/pale、文字 Caption、色 color/ink、左右パディング 12px、高さ 24px、角丸 radius/pill
+- `1025px〜1200px`（狭めのPC幅）：ヘッダーの受付時間（`.header-hours`）を非表示にし、ロゴを `18px` へ縮小してナビの折り返しを防ぐ
+- `max-width: 1024px`（タブレット幅）：グローバルナビをドロワーメニューへ切替、フッターを2カラム化
+- `max-width: 900px`（タブレット縦向き）：写真付き2カラム（ヒーロー・メッセージ・医師紹介・院内環境）、予約2列、診療時間早見帯を1カラム化
+- `max-width: 767px`（スマートフォン幅）：診療案内カードを1カラム化、ヘッダーCTAを非表示にし、画面下部に固定の「電話する」「WEB予約」バーを表示
