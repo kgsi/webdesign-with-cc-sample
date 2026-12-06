@@ -5,7 +5,7 @@
 ## 構成
 
 - `index.html`（トップ）、`news.html`（ニュース一覧）
-- `css/tokens.css`（トークン）、`css/style.css`（部品）、`js/main.js`（最小限のJS）
+- `css/tokens.css`（デザイントークン）、`css/style.css`（部品）、`js/main.js`（最小限のJS）
 - `images/` の写真7点はそのまま使う（加工・差し替え・追加をしない）
 
 ## 必ず守ること

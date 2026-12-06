@@ -40,6 +40,7 @@
   const tabs = document.querySelectorAll('.filter-tab');
   const items = document.querySelectorAll('#news-list .news-item');
   const status = document.getElementById('filter-status');
+  const pagination = document.querySelector('.pagination');
   if (!tabs.length || !items.length) return;
 
   const apply = (filter) => {
@@ -51,6 +52,7 @@
     });
     tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab.dataset.filter === filter)));
     if (status) status.textContent = count ? `${count}件を表示` : '該当する記事はありません';
+    if (pagination) pagination.hidden = filter !== 'all';
   };
 
   tabs.forEach((tab) => tab.addEventListener('click', () => apply(tab.dataset.filter)));

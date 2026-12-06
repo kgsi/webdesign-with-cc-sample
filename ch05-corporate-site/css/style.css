@@ -1,4 +1,4 @@
-/* NOVARC トップページ スタイル（値は tokens.css のトークンを参照） */
+/* NOVARC 共通スタイル（値は tokens.css のデザイントークンを参照） */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
@@ -49,7 +49,7 @@ a { color: var(--color-accent); }
 }
 .btn--sm { padding: 8px 20px; font-size: 14px; }
 .btn--primary { background: var(--color-accent); color: var(--color-white); }
-.btn--primary:hover { background: var(--color-navy-950); }
+.btn--primary:hover { background: var(--color-white); color: var(--color-navy-950); }
 .btn--navy { background: var(--color-navy-950); color: var(--color-white); }
 .btn--navy:hover { background: var(--color-slate-700); }
 .btn--light { background: var(--color-white); color: var(--color-navy-950); }
@@ -283,6 +283,7 @@ a { color: var(--color-accent); }
 .filter-status { margin-bottom: var(--space-2); color: var(--color-slate-500); font-size: 14px; }
 
 .pagination { display: flex; justify-content: center; gap: var(--space-1); margin-top: var(--space-5); }
+.pagination[hidden] { display: none; }
 .pagination__item {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 44px; height: 44px; padding-inline: var(--space-1);
