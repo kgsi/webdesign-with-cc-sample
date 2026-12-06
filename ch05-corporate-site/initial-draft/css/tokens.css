@@ -1,0 +1,31 @@
+/* NOVARC デザイントークン（docs/tone.md の8色＋書体・余白） */
+:root {
+  /* 色（8色） */
+  --color-navy-950: #0b1320;
+  --color-navy-900: #111b27;
+  --color-teal-900: #1f3537;
+  --color-slate-700: #334155;
+  --color-slate-500: #64748b;
+  --color-slate-200: #e2e8f0;
+  --color-white: #ffffff;
+  --color-accent: #2563eb;
+
+  /* 書体 */
+  --font-sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+
+  /* 余白・形 */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 96px;
+  --radius: 4px;
+  --border: 1px solid var(--color-slate-200);
+  --border-dark: 1px solid var(--color-slate-700);
+
+  /* レイアウト */
+  --container: 1280px;
+  --gutter: 24px;
+  --header-h: 72px;
+}

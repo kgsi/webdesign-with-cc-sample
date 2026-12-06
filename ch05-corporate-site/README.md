@@ -1,48 +1,22 @@
 # NOVARC コーポレートサイト（第5章）
 
-『Claude CodeではじめるWebデザイン入門』第5章「実践：制作ルールを持ったWebサイトをつくる」で制作する架空のテック系コーポレートサイトです。
+『Claude CodeではじめるWebデザイン入門』第5章「実践：0から制作ルールを持ったWebサイトをつくる」で制作する架空の上場テック企業コーポレートサイトです。
 
 ## 構成
 
 | パス | 内容 |
 |---|---|
-| `index.html` | トップページ（9セクション） |
-| `news.html` | ニュース一覧（5-5で追加） |
-| `docs/requirements.md` | 5-1 要件 |
-| `docs/sitemap.md`、`docs/wireframe.md` | 5-2 情報設計と構造記述 |
-| `docs/tone.md` | 5-3 トーン設計メモ |
-| `docs/log.md` | 制作ログ（プロンプトと結果） |
-| `docs/checklist.md` | 5-6 公開前チェック |
-| `DESIGN.md`、`CLAUDE.md` | 5-5 デザインシステムと制作ルール |
-| `moodboard.png` | 出発点のムードボード |
-| `images/` | 写真素材 |
-| `screenshots/` | 最終版のスクリーンショット（`index.html` と `news.html`、375、768、1280） |
+| `index.html` | トップページ（9セクション・公開前チェック反映済みの完成版） |
+| `news.html` | ニュース一覧（カテゴリ絞り込みタブ付き・5-5で追加） |
+| `css/tokens.css` / `css/style.css` | 8色のデザイントークン・書体・余白・コンポーネントのスタイル（外部CSSフレームワーク不使用） |
+| `js/main.js` | モバイル開閉メニュー・ニュースカテゴリ絞り込み（最小限のJS） |
+| `favicon.svg` | 公開前チェックで追加したSVGファビコン |
+| `DESIGN.md` / `CLAUDE.md` | 5-5で昇格させ、5-6のチェック結果を反映した小さなデザインシステムと制作ルール |
+| `docs/` | 要件（`requirements.md`）、サイトマップ（`sitemap.md`）、構造記述（`wireframe.md`）、トーン設計（`tone.md`）、公開前チェック（`checklist.md`） |
+| `moodboard.png` | 5-3で参考収集とトーン整理を経て作成したムードボード |
+| `initial-draft/` | 5-4の初稿（Before比較用） |
+| `images/` | 著作権・肖像権に配慮して画像生成AIで統一作成したオリジナル写真7点（詳細は `images/README.md`） |
 
 ## 開き方
 
-静的HTMLとTailwind CSS（CDN版）だけで動きます。フォントとTailwindの読み込みにネットワーク接続が必要です。
-
-```bash
-cd ch05-corporate-site
-python3 -m http.server 8000
-# http://localhost:8000/index.html
-```
-
-## 収録している版
-
-ルートの `index.html` と `news.html` は、5-5 のデザインシステムを適用し、5-6 の公開前チェックの修正を反映した最終版です。5-4 の初稿と改善版は収録していません。各版で何を変えたかは `docs/log.md` に記録しています。
-
-## 画像クレジット
-
-写真は [Unsplash](https://unsplash.com/) の素材を使用しています（Unsplash License：商用利用可、帰属表示は任意）。
-
-<!-- IMAGE_CREDITS -->
-| ファイル | 撮影者 | 出典 |
-|---|---|---|
-| `images/hero.jpg` | Sean Pollock | https://unsplash.com/photos/PhYq704ffdA |
-| `images/technology.jpg` | Alexandre Debiève | https://unsplash.com/photos/FO7JIlwjOtU |
-| `images/about.jpg` | Nastuh Abootalebi | https://unsplash.com/photos/yWwob8kwOCk |
-| `images/business-datacenter.jpg` | Taylor Vick | https://unsplash.com/photos/M5tzZtFCOfs |
-| `images/business-network.jpg` | NASA | https://unsplash.com/photos/Q1p7bh3SHj8 |
-| `images/business-energy.jpg` | Martin Pruskavec | https://unsplash.com/photos/LIK6u_HzQs4 |
-| `images/sustainability.jpg` | Alessio Soggetti | https://unsplash.com/photos/KQXeabDx7dI |
+ビルドツールも外部CSSフレームワークも使っていないため、`index.html` または `news.html` をそのままブラウザで開けます（ローカルサーバーを使う場合は `python3 -m http.server 8000`）。
